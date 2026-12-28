@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f5">
+  <title>Такт — уроки пианино</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#lesson-title">К уроку</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="Такт, первый урок">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="currentColor"/><path d="M7 8v14m8-14v14m8-14v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M10.9 8v8m8.2-8v8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".55"/></svg>
+        <span>Такт</span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы учебника">
+        <button type="button" class="nav-link" data-library="lessons" aria-current="page">Уроки</button>
+        <button type="button" class="nav-link" data-library="drills">Моторика</button>
+        <button type="button" class="nav-link" data-library="pieces">Пьесы</button>
+      </nav>
+      <button type="button" id="midi-button" class="midi-button" aria-haspopup="dialog">
+        <span class="midi-dot" aria-hidden="true"></span><span id="midi-button-text">Подключить MIDI</span>
+      </button>
+    </div>
+  </header>
+  <main class="page" id="main">
+    <div class="lesson-topline">
+      <div class="breadcrumbs" aria-label="Путь в программе"><button type="button" id="breadcrumb-library" data-library="lessons">Уроки</button><span class="chevron" aria-hidden="true"></span><span id="breadcrumb-section"></span><span class="chevron" aria-hidden="true"></span><span id="breadcrumb-activity"></span></div>
+      <button type="button" class="progress-summary" data-library="lessons"><span>Курс</span><span class="progress-marks" id="progress-marks" aria-hidden="true"></span><strong id="progress-count"></strong></button>
+    </div>
+    <section class="lesson-heading" aria-labelledby="lesson-title">
+      <h1 id="lesson-title" tabindex="-1"></h1>
+      <p id="lesson-summary"></p>
+    </section>
+    <div class="lesson-workspace">
+      <section class="card reading-card" aria-labelledby="theory-title">
+        <div class="card-top"><span class="section-icon" data-icon="book" aria-hidden="true"></span><h2 id="theory-title"></h2></div>
+        <div id="theory-content" class="reading-copy"></div>
+        <table class="note-names" id="note-names" hidden>
+          <caption>Обозначения нот</caption>
+          <thead><tr id="note-name-letters"></tr></thead>
+          <tbody><tr id="note-name-translations"></tr></tbody>
+        </table>
+        <section class="reading-section" id="practice-instructions" aria-labelledby="steps-title">
+          <div class="steps-heading">
+            <h3 id="steps-title" tabindex="-1">Как сыграть</h3>
+            <button type="button" class="text-button mobile-jump jump-to-instruments" id="jump-to-instruments" aria-controls="lesson-instruments">К нотам и клавиатуре <span class="chevron" aria-hidden="true"></span></button>
+          </div>
+          <ol id="practice-steps" class="practice-steps"></ol>
+        </section>
+        <section class="reading-section fingering" aria-labelledby="hand-title">
+          <div class="fingering-heading"><span data-icon="hand" aria-hidden="true"></span><h3 id="hand-title"></h3></div>
+          <div id="hand-diagram"></div>
+        </section>
+        <section class="reading-section reading-check" aria-labelledby="check-title">
+          <h3 id="check-title">Самопроверка</h3>
+          <p id="practice-tip"></p>
+          <p>Режим «В ритме» проверяет момент нажатия. Сверяйте длительность ноты по стану и примеру.</p>
+          <p id="fragment-instructions" hidden>Для разбора одного такта остановите упражнение и играйте на клавиатуре. Затем начните проверку всей фразы.</p>
+        </section>
+        <nav class="reading-section reading-related" id="related-activities" aria-labelledby="related-title" hidden>
+          <h3 id="related-title">В этом разделе</h3>
+          <ul id="related-list"></ul>
+        </nav>
+      </section>
+      <div class="lesson-instruments" id="lesson-instruments">
+        <section class="card sheet-card" aria-labelledby="sheet-title">
+          <div class="card-top sheet-top">
+            <div class="sheet-heading"><span class="section-icon" data-icon="music" aria-hidden="true"></span><h2 id="sheet-title" tabindex="-1">Ноты</h2></div>
+            <label class="switch-label"><input id="labels-toggle" type="checkbox" checked><span class="switch" aria-hidden="true"></span><span>Подсказки</span></label>
+          </div>
+          <div class="score-scroll" id="score-scroll" tabindex="0" aria-label="Нотный стан. Если он не помещается, прокрутите его вправо."><div id="score"></div></div>
+          <div class="sheet-guide" id="sheet-guide"><span class="target-dots" id="target-dots" aria-hidden="true"></span><span id="target-label"></span></div>
+          <p id="score-source" class="score-source" hidden>Источник нот <a id="score-source-link" target="_blank" rel="noopener noreferrer"></a></p>
+          <div class="controls">
+            <button type="button" id="sample-button" class="button secondary sample-button"><span data-icon="play" aria-hidden="true"></span><span>Послушать пример</span></button>
+            <div class="controls-right">
+              <label class="tempo-control" for="tempo"><span class="tempo-note" aria-hidden="true">♩</span><input id="tempo" type="number" min="20" max="240" step="1" inputmode="numeric" aria-label="Темп в ударах в минуту"><span class="tempo-unit">уд/мин</span></label>
+              <div class="mode" role="group" aria-label="Режим упражнения"><button class="mode-button" type="button" data-mode="free" aria-pressed="true">Свободно</button><button class="mode-button" type="button" data-mode="rhythm" aria-pressed="false">В ритме</button></div>
+              <button type="button" class="icon-button" id="metronome-button" aria-label="Метроном" aria-pressed="false"><span data-icon="metronome" aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </section>
+        <section class="card piano-card" aria-labelledby="piano-title">
+          <div class="card-top piano-top">
+            <div class="sheet-heading"><span class="section-icon" data-icon="piano" aria-hidden="true"></span><h2 id="piano-title" tabindex="-1">Клавиатура</h2></div>
+            <button type="button" id="keyboard-help" class="keyboard-help"><span data-icon="computer" aria-hidden="true"></span><span>Клавиши компьютера</span></button>
+          </div>
+          <div class="piano-guide">
+            <p class="piano-instructions" id="piano-instructions"></p>
+            <button type="button" class="text-button mobile-jump jump-to-steps" id="jump-to-steps" aria-controls="practice-instructions"><span class="chevron" aria-hidden="true"></span>К шагам</button>
+          </div>
+          <div class="piano-scroll" id="piano-scroll"><div class="piano" id="piano" role="group" aria-label="Экранная клавиатура"></div></div>
+          <div id="keyboard-help-panel" class="keyboard-help-panel" hidden><p id="computer-mapping"></p><p>Цифра рядом с буквой указывает октаву. На MIDI-контроллере меняйте её кнопками Octave −/+. Экранные клавиши доступны через Tab и Enter или пробел.</p></div>
+          <div class="practice-bar">
+            <div class="practice-meta"><span class="practice-dot" aria-hidden="true"></span><div><p id="practice-status" role="status" aria-live="polite"></p><p id="practice-count"></p></div></div>
+            <div class="practice-actions"><button type="button" class="text-button next-button" id="next-button" hidden><span>Дальше</span><span class="chevron" aria-hidden="true"></span></button><button type="button" class="button primary" id="practice-button"><span data-icon="play" aria-hidden="true"></span><span>Начать упражнение</span></button></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <nav class="lesson-nav" aria-label="Соседние уроки"><button type="button" class="text-button prev-lesson" id="prev-lesson"></button><button type="button" class="text-button next-lesson" id="next-lesson"></button></nav>
+  </main>
+  <dialog id="library-dialog" class="dialog library-dialog" aria-labelledby="library-title">
+    <div class="dialog-inner"><div class="dialog-heading"><h2 id="library-title"></h2><button class="icon-button" type="button" data-close aria-label="Закрыть"><span data-icon="close" aria-hidden="true"></span></button></div><div class="library-tabs mode" role="group" aria-label="Разделы программы"><button type="button" class="mode-button" data-library-tab="lessons">Уроки</button><button type="button" class="mode-button" data-library-tab="drills">Моторика</button><button type="button" class="mode-button" data-library-tab="pieces">Пьесы</button></div><div id="library-list"></div></div>
+  </dialog>
+  <dialog id="midi-dialog" class="dialog" aria-labelledby="midi-title">
+    <div class="dialog-inner"><div class="dialog-heading"><h2 id="midi-title">MIDI-контроллер</h2><button class="icon-button" type="button" data-close aria-label="Закрыть"><span data-icon="close" aria-hidden="true"></span></button></div><div class="dialog-copy"><p>Подключите контроллер по USB или через MIDI-интерфейс. Разрешите браузеру доступ, затем нажмите любую клавишу. В этом окне появятся её нота и номер MIDI.</p><p>Для первого урока найдите C4 (MIDI 60). Клавиша C находится сразу слева от каждой пары чёрных. Если у вас 25 клавиш от C до C, настраивайте среднюю C. Для C3 нажмите Octave + на контроллере, для C5 — Octave −.</p><p id="midi-message" role="status"></p><p id="midi-preview" role="status" hidden></p><label id="midi-select-label" hidden>Устройство <select id="midi-select"></select></label><div><button type="button" class="button primary" id="midi-connect">Разрешить доступ к MIDI</button></div></div></div>
+  </dialog>
+</body>
+</html>
